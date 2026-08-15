@@ -1,5 +1,25 @@
 <div align="center">
 
+# State of Data Brasil — Tech Challenge
+
+### Diagnóstico do mercado brasileiro de Dados, Analytics e IA para apoiar a expansão de área de uma Instituição Financeira
+
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
+![PySpark](https://img.shields.io/badge/PySpark-Spark_3.x-E25A1C?logo=apachespark&logoColor=white)
+![DuckDB](https://img.shields.io/badge/DuckDB-local_Athena-FFF000?logo=duckdb&logoColor=black)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+
+![AWS S3](https://img.shields.io/badge/AWS-S3-569A31?logo=amazons3&logoColor=white)
+![AWS Glue](https://img.shields.io/badge/AWS-Glue-8C4FFF?logo=amazonaws&logoColor=white)
+![Athena](https://img.shields.io/badge/AWS-Athena-8C4FFF?logo=amazonaws&logoColor=white)
+![Draw.io](https://img.shields.io/badge/Draw.io-Arquitetura-F08705?logo=diagramsdotnet&logoColor=white)
+![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)
+
+</div>
+
+---
+
 ## Guia rápido de navegação
 </div>
 
