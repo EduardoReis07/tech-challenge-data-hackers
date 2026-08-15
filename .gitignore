@@ -1,0 +1,21 @@
+# Dados (arquivos grandes, não versionar)
+data/raw/*.csv
+data/bronze/**
+data/silver/**
+data/gold/**
+!data/*/.gitkeep
+reports/
+
+# Jupyter
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
