@@ -1,0 +1,17 @@
+services:
+  pyspark-notebook:
+    build: .
+    container_name: state-of-data-pyspark
+    ports:
+      - "8888:8888"   # Jupyter Lab
+      - "4040:4040"   # Spark UI (útil pra ver os jobs rodando)
+    volumes:
+      - ./notebooks:/home/jovyan/work/notebooks
+      - ./src:/home/jovyan/work/src
+      - ./data:/home/jovyan/work/data
+      - ./reports:/home/jovyan/work/reports
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      # sem token/senha só porque é ambiente local de desenvolvimento
+      # NUNCA faça isso se for expor a porta pra fora da sua máquina
+    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
