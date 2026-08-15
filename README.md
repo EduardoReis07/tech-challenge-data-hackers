@@ -1,8 +1,7 @@
 <div align="center">
 
----
-
 ## Guia rápido de navegação
+</div>
 
 Este README funciona como o **hub técnico do projeto**. Resume o cenário, a estratégia
 e aponta onde cada parte da entrega pode ser encontrada.
