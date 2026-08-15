@@ -56,11 +56,10 @@ O material executivo final precisa responder:
 ### Escopo de dados
 
 Usamos as **3 edições mais recentes** disponíveis da pesquisa (mínimo exigido pelo
-desafio), com um 4º ano incluído no protótipo para reforçar a série histórica:
+desafio):
 
 | Edição   | Papel               |
 | ---------- | ------------------- |
-| 2022–2023 | histórico de apoio |
 | 2023–2024 | escopo obrigatório |
 | 2024–2025 | escopo obrigatório |
 | 2025–2026 | escopo obrigatório |

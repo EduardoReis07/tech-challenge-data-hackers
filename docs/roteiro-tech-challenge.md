@@ -1,14 +1,17 @@
 # Roteiro — Tech Challenge (State of Data Brasil)
 
 ## Contexto do desafio
+
 Consultoria de dados apoiando uma Instituição Financeira que quer expandir sua área de Dados, Analytics e IA. Base: pesquisa **State of Data Brasil** (Data Hackers + Bain).
 
 **Escopo de dados definido:** 3 edições (mínimo obrigatório do desafio):
+
 - 2023–2024
 - 2024–2025
 - 2025–2026
 
 **Entregáveis obrigatórios:**
+
 1. Material executivo (PPT/PDF) com DataViz + Storytelling
 2. Diagrama de arquitetura AWS (Draw.io, incluído no material executivo)
 3. Scripts/notebooks organizados (Spark/PySpark e/ou SQL)
@@ -20,12 +23,15 @@ Consultoria de dados apoiando uma Instituição Financeira que quer expandir sua
 ## Decisões de arquitetura
 
 ### Camadas
+
 - **Bronze**: dado bruto, como veio do CSV, sem remover colunas nem tratar nulos. Só adicionar metadados de ingestão (ano da pesquisa, data de carga, arquivo origem). Convertido para Parquet, particionado por `ano=`. Garante rastreabilidade até a fonte original.
-- **Silver**: reconciliação entre os 4 anos (schema unificado via mapeamento de-para), tratamento de nulos, padronização de categorias, correção de tipos.
+- **Silver**: reconciliação entre os 3 anos (schema unificado via mapeamento de-para), tratamento de nulos, padronização de categorias, correção de tipos.
 - **Gold**: tabelas agregadas já no formato que responde às perguntas de negócio (ex: remuneração por senioridade, adoção de IA por região).
 
 ### Protótipo local antes da AWS
+
 Estratégia validada: **desenvolver e validar local primeiro, migrar depois.**
+
 - **PySpark local** (`jupyter/pyspark-notebook` via Docker) para prototipar as transformações Bronze→Silver→Gold. Esse código migra quase 1:1 para Glue Jobs (que também roda PySpark).
 - **DuckDB** para consultar os Parquets locais como se fosse Athena (Athena não é um banco tradicional — consulta arquivos direto no S3 via SQL, DuckDB simula esse comportamento localmente).
 - Evita gastar as horas limitadas do AWS Academy Lab testando lógica de tratamento.
@@ -35,7 +41,7 @@ Estratégia validada: **desenvolver e validar local primeiro, migrar depois.**
 
 ## Fase 1 — Entendimento e reconciliação
 
-1. Confirmar os 4 arquivos CSV baixados (2022-23, 2023-24, 2024-25, 2025-26) e inspecionar estrutura de cada um (nº de colunas, nomes, tipos).
+1. Confirmar os 3 arquivos CSV baixados (2023-24, 2024-25, 2025-26) e inspecionar estrutura de cada um (nº de colunas, nomes, tipos).
 2. Montar planilha "de-para": para cada pergunta-chave do desafio, mapear a coluna correspondente em cada ano:
    - Gênero / diversidade
    - Senioridade
@@ -49,7 +55,7 @@ Estratégia validada: **desenvolver e validar local primeiro, migrar depois.**
 
 ## Fase 2 — Protótipo local (Docker)
 
-4. Subir Jupyter + PySpark local; carregar os 4 CSVs como Bronze (Parquet particionado por `ano=`, sem alteração de conteúdo).
+4. Subir Jupyter + PySpark local; carregar os 3 CSVs como Bronze (Parquet particionado por `ano=`, sem alteração de conteúdo).
 5. Escrever o job Silver: aplicar mapeamento de-para, unificar schema, tratar nulos, padronizar categorias.
 6. Escrever os jobs Gold: uma ou mais tabelas agregadas por tema (ex: `gold_remuneracao_por_senioridade`, `gold_adocao_ia`, `gold_diversidade_genero`, `gold_tecnologias_por_regiao`).
 7. Validar com DuckDB rodando as queries que responderão as perguntas do desafio.
@@ -78,6 +84,7 @@ Estratégia validada: **desenvolver e validar local primeiro, migrar depois.**
 ---
 
 ## Pontos em aberto / próximos passos
-- [ ] Validar estrutura real de cada um dos 4 CSVs (nomes de colunas, formato de nulos, encoding)
+
+- [ ] Validar estrutura real de cada um dos 3 CSVs (nomes de colunas, formato de nulos, encoding)
 - [ ] Montar a planilha de-para (Fase 1, passo 2)
-- [ ] Definir se as 4 bases têm volume/qualidade suficiente para tratamento igual, ou se alguma precisa de regra especial
+- [ ] Definir se as 3 bases têm volume/qualidade suficiente para tratamento igual, ou se alguma precisa de regra especial
