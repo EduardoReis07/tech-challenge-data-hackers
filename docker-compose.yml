@@ -14,4 +14,10 @@ services:
       - JUPYTER_ENABLE_LAB=yes
       # sem token/senha só porque é ambiente local de desenvolvimento
       # NUNCA faça isso se for expor a porta pra fora da sua máquina
-    command: start-notebook.sh --NotebookApp.token='' --NotebookApp.password=''
+    # nbclassic/notebook/notebook_shim (interface clássica do Notebook) reforçam login próprio e
+    # ignoram IdentityProvider.token='' — como só usamos JupyterLab (/lab), desligamos os 3.
+    command: >
+      start-notebook.sh
+      --IdentityProvider.token=''
+      --PasswordIdentityProvider.password_required=False
+      --ServerApp.jpserver_extensions="{'nbclassic':False,'notebook_shim':False,'notebook':False}"
