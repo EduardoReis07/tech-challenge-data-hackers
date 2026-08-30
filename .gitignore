@@ -19,3 +19,6 @@ derby.log
 __pycache__/
 *.pyc
 .venv/
+
+*.xlsx
+*.xls
