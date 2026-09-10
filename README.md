@@ -126,11 +126,11 @@ paths locais por paths `s3://`.
 - [X] Levantamento dos 3 CSVs da pesquisa
 - [X] Setup do ambiente local (Docker + Jupyter + PySpark)
 - [X] Inspeção estrutural dos CSVs (colunas, tipos, nulos, encoding) — `notebooks/00_inspecao_csvs.ipynb`
-- [ ] Planilha de-para entre as edições
-- [ ] Jobs Bronze → Silver → Gold (protótipo local)
-- [ ] Validação das queries no DuckDB
-- [ ] Migração para S3 + Glue Jobs + Glue Crawler
-- [ ] Validação no Athena
+- [X] Planilha de-para entre as edições
+- [X] Jobs Bronze → Silver → Gold (protótipo local)
+- [X] Validação das queries no DuckDB
+- [X] Migração para S3 + Glue Jobs + Glue Crawler
+- [X] Validação no Athena
 - [ ] Diagrama de arquitetura (Draw.io)
 - [ ] Material executivo (PPT/PDF) com DataViz e storytelling
 
