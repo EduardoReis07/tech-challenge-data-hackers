@@ -222,19 +222,22 @@ HAVING COUNT(*) >= 30
 ORDER BY mediana_estimada DESC;
 
 
--- 2.4 Gestao paga mais? Controlando por senioridade.
+-- 2.4 Gestao paga mais? (visao incondicional, NAO controlada por senioridade)
+-- CORRIGIDO: gold_estrutura_mercado exige senioridade preenchida, e 100% dos gestores
+-- tem senioridade nula - a versao anterior desta query nunca retornava nenhuma linha
+-- com atua_como_gestor = true. Le silver_respondentes direto, mesmo padrao do bloco 5.2.
 SELECT
-    senioridade,
     atua_como_gestor,
     COUNT(*) AS profissionais,
     APPROX_PERCENTILE(faixa_salarial_ponto_medio, 0.5) AS mediana_estimada
-FROM gold_estrutura_mercado
+FROM state_of_data_silver.silver_respondentes
 WHERE ano = 2025
+  AND situacao_trabalho NOT IN ('Desempregado, buscando recolocação', 'Desempregado e não estou buscando recolocação')
   AND atua_como_gestor IS NOT NULL
   AND faixa_salarial_ponto_medio IS NOT NULL
-GROUP BY senioridade, atua_como_gestor
+GROUP BY atua_como_gestor
 HAVING COUNT(*) >= 30
-ORDER BY senioridade, atua_como_gestor;
+ORDER BY atua_como_gestor;
 
 
 -- 2.5 A mediana por senioridade subiu ou caiu entre as edicoes?
@@ -380,13 +383,17 @@ ORDER BY senioridade, genero;
 
 
 -- 4.4 Genero em posicao de gestao.
+-- CORRIGIDO: mesmo motivo do bloco 2.4 - gold_estrutura_mercado nunca tem
+-- atua_como_gestor = true (senioridade sempre nula pra esse grupo, dropada pelo
+-- filtro das 6 dimensoes). Le silver_respondentes direto.
 SELECT
     genero,
     atua_como_gestor,
     COUNT(*) AS profissionais,
     ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY genero), 1) AS pct_no_genero
-FROM gold_estrutura_mercado
+FROM state_of_data_silver.silver_respondentes
 WHERE ano = 2025
+  AND situacao_trabalho NOT IN ('Desempregado, buscando recolocação', 'Desempregado e não estou buscando recolocação')
   AND genero IN ('Masculino', 'Feminino')
   AND atua_como_gestor IS NOT NULL
 GROUP BY genero, atua_como_gestor
