@@ -14,7 +14,6 @@
 ![AWS Glue](https://img.shields.io/badge/AWS-Glue-8C4FFF?logo=amazonaws&logoColor=white)
 ![Athena](https://img.shields.io/badge/AWS-Athena-8C4FFF?logo=amazonaws&logoColor=white)
 ![Draw.io](https://img.shields.io/badge/Draw.io-Arquitetura-F08705?logo=diagramsdotnet&logoColor=white)
-![Status](https://img.shields.io/badge/status-em_desenvolvimento-yellow)
 
 </div>
 
